@@ -25,7 +25,7 @@
             align-items: center;
         }
 
-        /* LOGIN STILOVI SA ZVANIČNIM LOGOTIPOM I ANALITIKOM */
+        /* LOGIN STILOVI */
         #login-overlay {
             position: fixed;
             top: 0;
@@ -82,7 +82,6 @@
             color: #1e293b;
         }
 
-        /* DASHBOARD ANALITIKA NA LOGINU */
         .analytics-preview {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
@@ -217,6 +216,15 @@
             height: 22px;
         }
 
+        /* Stil za 1a kolonu pored IV na ekranu */
+        .col-1a {
+            background-color: #f1f5f9;
+        }
+        .col-1a input {
+            color: #0f172a;
+            font-weight: bold;
+        }
+
         .header-table td {
             font-weight: bold;
         }
@@ -261,7 +269,6 @@
             padding-right: 4px;
         }
 
-        /* Tekstualna polja poravnata levo */
         #datum, #kod_ns, #naziv_ns, #id_kod, #ime_prezime, #potpis {
             text-align: center;
             padding-right: 0;
@@ -280,17 +287,15 @@
             margin: 0;
         }
 
+        /* SАКRIVANJE KOLONE 1A PRI ŠTAMPI I PDF-U */
         @media print {
             body {
                 background: none;
                 padding: 0;
                 margin: 0;
             }
-            #login-overlay {
+            #login-overlay, .controls {
                 display: none !important;
-            }
-            .controls {
-                display: none;
             }
             .page {
                 box-shadow: none;
@@ -301,12 +306,19 @@
             input {
                 border: none !important;
             }
+            .col-1a {
+                display: none !important;
+            }
+        }
+
+        .hide-1a-for-pdf .col-1a {
+            display: none !important;
         }
     </style>
 </head>
 <body>
 
-    <!-- LOGIN EKRAN SA ORGINALNIM LOGOOM I ANALITIKOM -->
+    <!-- LOGIN EKRAN -->
     <div id="login-overlay">
         <div class="login-box">
             <div class="login-logo">
@@ -405,63 +417,61 @@
 
             <!-- ULAZ TABELA -->
             <table class="section-margin" id="tabela-ulaz">
-                <colgroup>
-                    <col style="width: 25%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                </colgroup>
                 <thead>
                     <tr class="bold">
-                        <td>улаз</td>
+                        <td style="width: 25%;">улаз</td>
                         <td>I</td>
                         <td>II</td>
                         <td>III</td>
                         <td>IV</td>
-                        <td>Укупно</td>
+                        <td class="col-1a" style="width: 10%;">1a</td>
+                        <td style="width: 15%;">Укупно</td>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td class="text-left">ИЗДАТО у ауто р.р.</td>
-                        <td><input type="text" class="num-input u-row-0 u-col-0" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-0 u-col-0" id="u-r0-c0" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-0 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-0 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-0 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
+                        <td class="col-1a"><input type="text" class="num-input u-row-0 u-col-1a" onchange="evalInput(this); handle1a('u', 0)"></td>
                         <td class="bold text-right" id="u-row-sum-0"></td>
                     </tr>
                     <tr>
                         <td class="text-left">ИЗДАТО сумњивих</td>
-                        <td><input type="text" class="num-input u-row-1 u-col-0" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-1 u-col-0" id="u-r1-c0" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-1 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-1 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-1 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
+                        <td class="col-1a"><input type="text" class="num-input u-row-1 u-col-1a" onchange="evalInput(this); handle1a('u', 1)"></td>
                         <td class="bold text-right" id="u-row-sum-1"></td>
                     </tr>
                     <tr>
                         <td class="text-left">ТАГ улаз</td>
-                        <td><input type="text" class="num-input u-row-2 u-col-0" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-2 u-col-0" id="u-r2-c0" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-2 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-2 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-2 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
+                        <td class="col-1a"><input type="text" class="num-input u-row-2 u-col-1a" onchange="evalInput(this); handle1a('u', 2)"></td>
                         <td class="bold text-right" id="u-row-sum-2"></td>
                     </tr>
                     <tr>
                         <td class="text-left">ИЗДАТО У РЕЗ. .р.р.</td>
-                        <td><input type="text" class="num-input u-row-3 u-col-0" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-3 u-col-0" id="u-r3-c0" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-3 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-3 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-3 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
+                        <td class="col-1a"><input type="text" class="num-input u-row-3 u-col-1a" onchange="evalInput(this); handle1a('u', 3)"></td>
                         <td class="bold text-right" id="u-row-sum-3"></td>
                     </tr>
                     <tr>
                         <td class="text-left">ОДБЕГ на улазу</td>
-                        <td><input type="text" class="num-input u-row-4 u-col-0" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-4 u-col-0" id="u-r4-c0" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-4 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-4 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-4 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
+                        <td class="col-1a"><input type="text" class="num-input u-row-4 u-col-1a" onchange="evalInput(this); handle1a('u', 4)"></td>
                         <td class="bold text-right" id="u-row-sum-4"></td>
                     </tr>
                     <tr class="bold">
@@ -470,6 +480,7 @@
                         <td class="text-right" id="u-col-sum-1"></td>
                         <td class="text-right" id="u-col-sum-2"></td>
                         <td class="text-right" id="u-col-sum-3"></td>
+                        <td class="col-1a text-right"></td>
                         <td class="text-right" id="u-total-all"></td>
                     </tr>
                 </tbody>
@@ -477,71 +488,70 @@
 
             <!-- IZLAZ TABELA -->
             <table class="section-margin" id="tabela-izlaz">
-                <colgroup>
-                    <col style="width: 25%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                </colgroup>
                 <thead>
                     <tr class="bold">
-                        <td>излаз</td>
+                        <td style="width: 25%;">излаз</td>
                         <td>I</td>
                         <td>II</td>
                         <td>III</td>
                         <td>IV</td>
-                        <td>Укупно</td>
+                        <td class="col-1a" style="width: 10%;">1a</td>
+                        <td style="width: 15%;">Укупно</td>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td class="text-left">НАПЛАЋЕНО у ауто р.р.</td>
-                        <td><input type="text" class="num-input i-row-0 i-col-0" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-0 i-col-0" id="i-r0-c0" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-0 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-0 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-0 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td class="col-1a"><input type="text" class="num-input i-row-0 i-col-1a" onchange="evalInput(this); handle1a('i', 0)"></td>
                         <td class="bold text-right" id="i-row-sum-0"></td>
                     </tr>
                     <tr>
                         <td class="text-left">БЕСПЛАТНЕ</td>
-                        <td><input type="text" class="num-input i-row-1 i-col-0" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-1 i-col-0" id="i-r1-c0" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-1 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-1 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-1 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td class="col-1a"><input type="text" class="num-input i-row-1 i-col-1a" onchange="evalInput(this); handle1a('i', 1)"></td>
                         <td class="bold text-right" id="i-row-sum-1"></td>
                     </tr>
                     <tr>
                         <td class="text-left">ОДБЕГ на наплати</td>
-                        <td><input type="text" class="num-input i-row-2 i-col-0" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-2 i-col-0" id="i-r2-c0" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-2 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-2 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-2 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td class="col-1a"><input type="text" class="num-input i-row-2 i-col-1a" onchange="evalInput(this); handle1a('i', 2)"></td>
                         <td class="bold text-right" id="i-row-sum-2"></td>
                     </tr>
                     <tr>
                         <td class="text-left">ТАГ НАПЛАТА</td>
-                        <td><input type="text" class="num-input i-row-3 i-col-0" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-3 i-col-0" id="i-r3-c0" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-3 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-3 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-3 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td class="col-1a"><input type="text" class="num-input i-row-3 i-col-1a" onchange="evalInput(this); handle1a('i', 3)"></td>
                         <td class="bold text-right" id="i-row-sum-3"></td>
                     </tr>
                     <tr>
                         <td class="text-left">Ручна наплата ТАГ</td>
-                        <td><input type="text" class="num-input i-row-4 i-col-0" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-4 i-col-0" id="i-r4-c0" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-4 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-4 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-4 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td class="col-1a"><input type="text" class="num-input i-row-4 i-col-1a" onchange="evalInput(this); handle1a('i', 4)"></td>
                         <td class="bold text-right" id="i-row-sum-4"></td>
                     </tr>
                     <tr>
                         <td class="text-left">НАПЛАЋЕНО у РЕЗ. р.р.</td>
-                        <td><input type="text" class="num-input i-row-5 i-col-0" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-5 i-col-0" id="i-r5-c0" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-5 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-5 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
                         <td><input type="text" class="num-input i-row-5 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td class="col-1a"><input type="text" class="num-input i-row-5 i-col-1a" onchange="evalInput(this); handle1a('i', 5)"></td>
                         <td class="bold text-right" id="i-row-sum-5"></td>
                     </tr>
                     <tr class="bold">
@@ -550,6 +560,7 @@
                         <td class="text-right" id="i-col-sum-1"></td>
                         <td class="text-right" id="i-col-sum-2"></td>
                         <td class="text-right" id="i-col-sum-3"></td>
+                        <td class="col-1a text-right"></td>
                         <td class="text-right" id="i-total-all"></td>
                     </tr>
                 </tbody>
@@ -557,39 +568,34 @@
 
             <!-- PREKATEGORIZACIJA -->
             <table class="section-margin" id="tabela-prekat">
-                <colgroup>
-                    <col style="width: 25%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                </colgroup>
                 <thead>
                     <tr class="bold">
-                        <td>прекатегоризација</td>
+                        <td style="width: 25%;">прекатегоризација</td>
                         <td>I</td>
                         <td>II</td>
                         <td>III</td>
                         <td>IV</td>
-                        <td>Укупно</td>
+                        <td class="col-1a" style="width: 10%;">1a</td>
+                        <td style="width: 15%;">Укупно</td>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td class="bold">НА</td>
-                        <td><input type="text" class="num-input p-row-0" onchange="evalInput(this); calcPrekat()"></td>
-                        <td><input type="text" class="num-input p-row-0" onchange="evalInput(this); calcPrekat()"></td>
-                        <td><input type="text" class="num-input p-row-0" onchange="evalInput(this); calcPrekat()"></td>
-                        <td><input type="text" class="num-input p-row-0" onchange="evalInput(this); calcPrekat()"></td>
+                        <td><input type="text" class="num-input p-row-0 p-col-0" id="p-r0-c0" onchange="evalInput(this); calcPrekat()"></td>
+                        <td><input type="text" class="num-input p-row-0 p-col-1" onchange="evalInput(this); calcPrekat()"></td>
+                        <td><input type="text" class="num-input p-row-0 p-col-2" onchange="evalInput(this); calcPrekat()"></td>
+                        <td><input type="text" class="num-input p-row-0 p-col-3" onchange="evalInput(this); calcPrekat()"></td>
+                        <td class="col-1a"><input type="text" class="num-input p-row-0 p-col-1a" onchange="evalInput(this); handle1a('p', 0)"></td>
                         <td class="bold text-right" id="p-row-sum-0"></td>
                     </tr>
                     <tr>
                         <td class="bold">СА</td>
-                        <td><input type="text" class="num-input p-row-1" onchange="evalInput(this); calcPrekat()"></td>
-                        <td><input type="text" class="num-input p-row-1" onchange="evalInput(this); calcPrekat()"></td>
-                        <td><input type="text" class="num-input p-row-1" onchange="evalInput(this); calcPrekat()"></td>
-                        <td><input type="text" class="num-input p-row-1" onchange="evalInput(this); calcPrekat()"></td>
+                        <td><input type="text" class="num-input p-row-1 p-col-0" id="p-r1-c0" onchange="evalInput(this); calcPrekat()"></td>
+                        <td><input type="text" class="num-input p-row-1 p-col-1" onchange="evalInput(this); calcPrekat()"></td>
+                        <td><input type="text" class="num-input p-row-1 p-col-2" onchange="evalInput(this); calcPrekat()"></td>
+                        <td><input type="text" class="num-input p-row-1 p-col-3" onchange="evalInput(this); calcPrekat()"></td>
+                        <td class="col-1a"><input type="text" class="num-input p-row-1 p-col-1a" onchange="evalInput(this); handle1a('p', 1)"></td>
                         <td class="bold text-right" id="p-row-sum-1"></td>
                     </tr>
                 </tbody>
@@ -597,30 +603,24 @@
 
             <!-- PLATNE I PRETPOLATNE KARTE -->
             <table class="section-margin">
-                <colgroup>
-                    <col style="width: 25%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                </colgroup>
                 <tbody>
                     <tr>
-                        <td class="text-left">ПЛАТНЕ ПОС-КАРТЕ</td>
+                        <td class="text-left" style="width: 25%;">ПЛАТНЕ ПОС-КАРТЕ</td>
+                        <td><input type="text" class="num-input pos-col" id="pos-col-main" onchange="evalInput(this); calcPosCards()"></td>
                         <td><input type="text" class="num-input pos-col" onchange="evalInput(this); calcPosCards()"></td>
                         <td><input type="text" class="num-input pos-col" onchange="evalInput(this); calcPosCards()"></td>
                         <td><input type="text" class="num-input pos-col" onchange="evalInput(this); calcPosCards()"></td>
-                        <td><input type="text" class="num-input pos-col" onchange="evalInput(this); calcPosCards()"></td>
-                        <td class="bold text-right" id="pos-cards-total"></td>
+                        <td class="col-1a" style="width: 10%;"><input type="text" class="num-input pos-col-1a" onchange="evalInput(this); handleCard1a('pos')"></td>
+                        <td class="bold text-right" style="width: 15%;" id="pos-cards-total"></td>
                     </tr>
                     <tr>
-                        <td class="text-left">ПРЕТПЛАТНЕ КАРТЕ</td>
-                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                        <td class="text-left" style="width: 25%;">ПРЕТПЛАТНЕ КАРТЕ</td>
+                        <td><input type="text" class="num-input pret-col" id="pret-col-main" onchange="evalInput(this); calcPretCards()"></td>
+                        <td><input type="text" class="num-input pret-col" onchange="evalInput(this); calcPretCards()"></td>
+                        <td><input type="text" class="num-input pret-col" onchange="evalInput(this); calcPretCards()"></td>
+                        <td><input type="text" class="num-input pret-col" onchange="evalInput(this); calcPretCards()"></td>
+                        <td class="col-1a" style="width: 10%;"><input type="text" class="num-input pret-col-1a" onchange="evalInput(this); handleCard1a('pret')"></td>
+                        <td class="bold text-right" style="width: 15%;" id="pret-cards-total"></td>
                     </tr>
                 </tbody>
             </table>
@@ -758,11 +758,8 @@
     </div>
 
     <script>
-        // Mapa hešovanih korisnika (HASH_ID: HASH_LOZINKE)
         const validUsers = {
-            // Prvi korisnik
             "0d59691515de478f64d35f455f424dad990861b1e5dc6d95f7bc22a97614a6af": "b05b51bd67b609c9c934a3c9a3d05230b701807983e5257f65957fe089ca9ba3",
-            // Drugi korisnik
             "a903182ff46826b97f89225c8a7f2d2be43bcf81c676b59731b1ee964cc50ffc": "31dd3d260bd7e904a35b0c649677d3734b3488b37971c1e0975a53d68937fc51"
         };
 
@@ -781,7 +778,6 @@
             let userHash = await sha256(user);
             let passHash = await sha256(pass);
 
-            // Proverava da li postoji heširani ID u mapi i da li se lozinka poklapa
             if (validUsers[userHash] && validUsers[userHash] === passHash) {
                 document.getElementById('login-overlay').style.display = 'none';
                 document.getElementById('app-content').style.display = 'flex';
@@ -797,18 +793,15 @@
             }
         });
 
-        // Event listener za navigaciju tasterom Enter na poljima izveštaja
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.id !== 'login_id' && e.target.id !== 'login_pass') {
                 e.preventDefault();
                 
-                // Izračunaj izraz ako postoji
                 evalInput(e.target);
                 if (typeof e.target.onchange === 'function') {
                     e.target.onchange();
                 }
 
-                // Nađi sva vidljiva input polja
                 const inputs = Array.from(document.querySelectorAll('#report-page input[type="text"]'));
                 const currentIndex = inputs.indexOf(e.target);
                 
@@ -843,6 +836,65 @@
             document.getElementById(id).innerText = val === 0 ? '' : val.toLocaleString('sr-RS');
         }
 
+        let baseValues = {
+            u: {},
+            i: {},
+            p: {}
+        };
+
+        function handle1a(tableType, rowIdx) {
+            let input1a = document.querySelector('.' + tableType + '-row-' + rowIdx + '.' + tableType + '-col-1a');
+            let inputCol0 = document.querySelector('.' + tableType + '-row-' + rowIdx + '.' + tableType + '-col-0');
+            
+            let val1a = getVal(input1a);
+            
+            if (input1a.value.trim() === '') {
+                // Ako se briše 1a, kolona 1 ostaje sa svojom osnovnom vrednošću (ne briše se)
+                if (baseValues[tableType][rowIdx] !== undefined) {
+                    inputCol0.value = baseValues[tableType][rowIdx] === 0 ? '' : baseValues[tableType][rowIdx];
+                }
+            } else {
+                if (baseValues[tableType][rowIdx] === undefined || baseValues[tableType][rowIdx] === 0) {
+                    baseValues[tableType][rowIdx] = getVal(inputCol0);
+                }
+                let newVal = baseValues[tableType][rowIdx] + val1a;
+                inputCol0.value = newVal === 0 ? '' : newVal;
+            }
+
+            if (tableType === 'u') calcUlaz();
+            if (tableType === 'i') calcIzlaz();
+            if (tableType === 'p') calcPrekat();
+        }
+
+        // Praćenje promene direktno u koloni I
+        document.querySelectorAll('.u-col-0, .i-col-0, .p-col-0').forEach(input => {
+            input.addEventListener('input', function() {
+                let cls = Array.from(this.classList);
+                let tableType = cls.find(c => c.startsWith('u-') || c.startsWith('i-') || c.startsWith('p-'))[0];
+                let rowMatch = cls.find(c => c.includes('-row-'));
+                if (rowMatch) {
+                    let rowIdx = rowMatch.split('-')[2];
+                    let input1a = document.querySelector('.' + tableType + '-row-' + rowIdx + '.' + tableType + '-col-1a');
+
+                    if (this.value.trim() === '') {
+                        // Ako se briše kolona 1, automatski se briše i 1a i resetuje baza
+                        baseValues[tableType][rowIdx] = 0;
+                        if (input1a) input1a.value = '';
+                    } else {
+                        baseValues[tableType][rowIdx] = getVal(this);
+                        if (getVal(input1a) > 0) {
+                            handle1a(tableType, rowIdx);
+                            return;
+                        }
+                    }
+                    
+                    if (tableType === 'u') calcUlaz();
+                    if (tableType === 'i') calcIzlaz();
+                    if (tableType === 'p') calcPrekat();
+                }
+            });
+        });
+
         function calcUlaz() {
             let colTotals = [0, 0, 0, 0];
             let grandTotal = 0;
@@ -851,8 +903,8 @@
                 let rowSum = 0;
                 for (let c = 0; c < 4; c++) {
                     let val = getVal('.u-row-' + r + '.u-col-' + c);
-                    rowSum += val;
                     colTotals[c] += val;
+                    rowSum += val;
                 }
                 setTxt('u-row-sum-' + r, rowSum);
                 grandTotal += rowSum;
@@ -872,8 +924,8 @@
                 let rowSum = 0;
                 for (let c = 0; c < 4; c++) {
                     let val = getVal('.i-row-' + r + '.i-col-' + c);
-                    rowSum += val;
                     colTotals[c] += val;
+                    rowSum += val;
                 }
                 setTxt('i-row-sum-' + r, rowSum);
                 grandTotal += rowSum;
@@ -887,26 +939,86 @@
 
         function calcPrekat() {
             for (let r = 0; r < 2; r++) {
-                let inputs = document.querySelectorAll('.p-row-' + r);
-                let sum = 0;
-                inputs.forEach(inp => sum += getVal(inp));
-                setTxt('p-row-sum-' + r, sum);
+                let rowSum = 0;
+                for (let c = 0; c < 4; c++) {
+                    rowSum += getVal('.p-row-' + r + '.p-col-' + c);
+                }
+                setTxt('p-row-sum-' + r, rowSum);
             }
         }
+
+        let basePos = 0;
+        let basePret = 0;
+
+        function handleCard1a(type) {
+            let mainInput = document.getElementById(type + '-col-main');
+            let input1a = document.querySelector('.' + type + '-col-1a');
+            let val1a = getVal(input1a);
+            let baseRef = type === 'pos' ? basePos : basePret;
+
+            if (input1a.value.trim() === '') {
+                if (baseRef !== 0) {
+                    mainInput.value = baseRef === 0 ? '' : baseRef;
+                }
+            } else {
+                if (baseRef === 0 && mainInput.value !== '') {
+                    if (type === 'pos') basePos = getVal(mainInput);
+                    if (type === 'pret') basePret = getVal(mainInput);
+                }
+                let currentBase = type === 'pos' ? basePos : basePret;
+                let newVal = currentBase + val1a;
+                mainInput.value = newVal === 0 ? '' : newVal;
+            }
+
+            if (type === 'pos') calcPosCards();
+            if (type === 'pret') calcPretCards();
+        }
+
+        document.querySelectorAll('#pos-col-main, #pret-col-main').forEach(input => {
+            input.addEventListener('input', function() {
+                let type = this.id.includes('pos') ? 'pos' : 'pret';
+                let input1a = document.querySelector('.' + type + '-col-1a');
+                if (this.value.trim() === '') {
+                    if (type === 'pos') basePos = 0;
+                    if (type === 'pret') basePret = 0;
+                    if (input1a) input1a.value = '';
+                } else {
+                    if (type === 'pos') basePos = getVal(this);
+                    if (type === 'pret') basePret = getVal(this);
+                    if (getVal(input1a) > 0) {
+                        handleCard1a(type);
+                        return;
+                    }
+                }
+                if (type === 'pos') calcPosCards();
+                if (type === 'pret') calcPretCards();
+            });
+        });
 
         function calcPosCards() {
             let inputs = document.querySelectorAll('.pos-col');
             let sum = 0;
-            inputs.forEach(inp => sum += getVal(inp));
+            inputs.forEach(i => sum += getVal(i));
             setTxt('pos-cards-total', sum);
+        }
+
+        function calcPretCards() {
+            let inputs = document.querySelectorAll('.pret-col');
+            let sum = 0;
+            inputs.forEach(i => sum += getVal(i));
+            setTxt('pret-cards-total', sum);
         }
 
         function resetForm() {
             document.querySelectorAll('#app-content input').forEach(i => i.value = '');
+            baseValues = { u: {}, i: {}, p: {} };
+            basePos = 0;
+            basePret = 0;
             calcUlaz();
             calcIzlaz();
             calcPrekat();
             calcPosCards();
+            calcPretCards();
         }
 
         function printDoc() {
@@ -923,8 +1035,10 @@
                 document.activeElement.blur();
             }
 
+            const element = document.getElementById('report-page');
+            element.classList.add('hide-1a-for-pdf');
+
             setTimeout(() => {
-                const element = document.getElementById('report-page');
                 let datum = document.getElementById('datum').value.trim();
                 let ns = document.getElementById('naziv_ns').value.trim();
                 
@@ -938,6 +1052,8 @@
                     useCORS: true,
                     logging: false
                 }).then(canvas => {
+                    element.classList.remove('hide-1a-for-pdf');
+
                     const imgData = canvas.toDataURL('image/jpeg', 1.0);
                     const { jsPDF } = window.jspdf;
                     const pdf = new jsPDF('p', 'mm', 'a4');
@@ -948,6 +1064,7 @@
                     pdf.addImage(imgData, 'JPEG', 0, 0, imgWidth, imgHeight);
                     pdf.save(fileName);
                 }).catch(err => {
+                    element.classList.remove('hide-1a-for-pdf');
                     console.error("Greska pri kreiranju PDF-a:", err);
                     window.print();
                 });
