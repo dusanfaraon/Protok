@@ -216,7 +216,7 @@
             height: 22px;
         }
 
-        /* Stil za 1a kolonu pored IV na ekranu */
+        /* Stil za 1a kolonu */
         .col-1a {
             background-color: #f1f5f9;
         }
@@ -287,7 +287,7 @@
             margin: 0;
         }
 
-        /* SАКRIVANJE KOLONE 1A PRI ŠTAMPI I PDF-U */
+        /* SAKRIVANJE KOLONE 1A PRI ŠTAMPI I PDF-U */
         @media print {
             body {
                 background: none;
@@ -415,7 +415,7 @@
                 </tr>
             </table>
 
-            <!-- ULAZ TABELA -->
+            <!-- ULAZ TABELA (Sa identičnom strukturom širina i kolona kao izlaz) -->
             <table class="section-margin" id="tabela-ulaz">
                 <thead>
                     <tr class="bold">
@@ -424,7 +424,7 @@
                         <td>II</td>
                         <td>III</td>
                         <td>IV</td>
-                        <td class="col-1a" style="width: 10%;">1a</td>
+                        <td class="col-1a" style="width: 10%;"></td>
                         <td style="width: 15%;">Укупно</td>
                     </tr>
                 </thead>
@@ -435,7 +435,7 @@
                         <td><input type="text" class="num-input u-row-0 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-0 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-0 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
-                        <td class="col-1a"><input type="text" class="num-input u-row-0 u-col-1a" onchange="evalInput(this); handle1a('u', 0)"></td>
+                        <td class="col-1a"></td>
                         <td class="bold text-right" id="u-row-sum-0"></td>
                     </tr>
                     <tr>
@@ -444,7 +444,7 @@
                         <td><input type="text" class="num-input u-row-1 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-1 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-1 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
-                        <td class="col-1a"><input type="text" class="num-input u-row-1 u-col-1a" onchange="evalInput(this); handle1a('u', 1)"></td>
+                        <td class="col-1a"></td>
                         <td class="bold text-right" id="u-row-sum-1"></td>
                     </tr>
                     <tr>
@@ -453,7 +453,7 @@
                         <td><input type="text" class="num-input u-row-2 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-2 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-2 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
-                        <td class="col-1a"><input type="text" class="num-input u-row-2 u-col-1a" onchange="evalInput(this); handle1a('u', 2)"></td>
+                        <td class="col-1a"></td>
                         <td class="bold text-right" id="u-row-sum-2"></td>
                     </tr>
                     <tr>
@@ -462,7 +462,7 @@
                         <td><input type="text" class="num-input u-row-3 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-3 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-3 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
-                        <td class="col-1a"><input type="text" class="num-input u-row-3 u-col-1a" onchange="evalInput(this); handle1a('u', 3)"></td>
+                        <td class="col-1a"></td>
                         <td class="bold text-right" id="u-row-sum-3"></td>
                     </tr>
                     <tr>
@@ -471,7 +471,7 @@
                         <td><input type="text" class="num-input u-row-4 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-4 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
                         <td><input type="text" class="num-input u-row-4 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
-                        <td class="col-1a"><input type="text" class="num-input u-row-4 u-col-1a" onchange="evalInput(this); handle1a('u', 4)"></td>
+                        <td class="col-1a"></td>
                         <td class="bold text-right" id="u-row-sum-4"></td>
                     </tr>
                     <tr class="bold">
@@ -837,7 +837,6 @@
         }
 
         let baseValues = {
-            u: {},
             i: {},
             p: {}
         };
@@ -849,7 +848,6 @@
             let val1a = getVal(input1a);
             
             if (input1a.value.trim() === '') {
-                // Ako se briše 1a, kolona 1 ostaje sa svojom osnovnom vrednošću (ne briše se)
                 if (baseValues[tableType][rowIdx] !== undefined) {
                     inputCol0.value = baseValues[tableType][rowIdx] === 0 ? '' : baseValues[tableType][rowIdx];
                 }
@@ -861,23 +859,20 @@
                 inputCol0.value = newVal === 0 ? '' : newVal;
             }
 
-            if (tableType === 'u') calcUlaz();
             if (tableType === 'i') calcIzlaz();
             if (tableType === 'p') calcPrekat();
         }
 
-        // Praćenje promene direktno u koloni I
-        document.querySelectorAll('.u-col-0, .i-col-0, .p-col-0').forEach(input => {
+        document.querySelectorAll('.i-col-0, .p-col-0').forEach(input => {
             input.addEventListener('input', function() {
                 let cls = Array.from(this.classList);
-                let tableType = cls.find(c => c.startsWith('u-') || c.startsWith('i-') || c.startsWith('p-'))[0];
+                let tableType = cls.find(c => c.startsWith('i-') || c.startsWith('p-'))[0];
                 let rowMatch = cls.find(c => c.includes('-row-'));
                 if (rowMatch) {
                     let rowIdx = rowMatch.split('-')[2];
                     let input1a = document.querySelector('.' + tableType + '-row-' + rowIdx + '.' + tableType + '-col-1a');
 
                     if (this.value.trim() === '') {
-                        // Ako se briše kolona 1, automatski se briše i 1a i resetuje baza
                         baseValues[tableType][rowIdx] = 0;
                         if (input1a) input1a.value = '';
                     } else {
@@ -888,7 +883,6 @@
                         }
                     }
                     
-                    if (tableType === 'u') calcUlaz();
                     if (tableType === 'i') calcIzlaz();
                     if (tableType === 'p') calcPrekat();
                 }
@@ -1011,7 +1005,7 @@
 
         function resetForm() {
             document.querySelectorAll('#app-content input').forEach(i => i.value = '');
-            baseValues = { u: {}, i: {}, p: {} };
+            baseValues = { i: {}, p: {} };
             basePos = 0;
             basePret = 0;
             calcUlaz();
