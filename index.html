@@ -758,16 +758,30 @@
     </div>
 
     <script>
-        const validUsers = {
-            "3363": "020699",
-        };
+        // Sačuvani SHA-256 otisci za ID (1) i Lozinku ()
+        const allowedIdHash = "0d59691515de478f64d35f455f424dad990861b1e5dc6d95f7bc22a97614a6af";
+        const allowedPassHash = "b05b51bd67b609c9c934a3c9a3d05230b701807983e5257f65957fe089ca9ba3";
+        //2
+        const allowedIdHas="a903182ff46826b97f89225c8a7f2d2be43bcf81c676b59731b1ee964cc50ffc"
+        const allowedPassHash="31dd3d260bd7e904a35b0c649677d3734b3488b37971c1e0975a53d68937fc51"
 
-        function checkLogin() {
+
+        async function sha256(str) {
+            const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(buf))
+                .map(b => b.toString(16).padStart(2, '0'))
+                .join('');
+        }
+
+        async function checkLogin() {
             let user = document.getElementById('login_id').value.trim();
             let pass = document.getElementById('login_pass').value.trim();
             let errorDiv = document.getElementById('login-error');
 
-            if (validUsers[user] && validUsers[user] === pass) {
+            let userHash = await sha256(user);
+            let passHash = await sha256(pass);
+
+            if (userHash === allowedIdHash && passHash === allowedPassHash) {
                 document.getElementById('login-overlay').style.display = 'none';
                 document.getElementById('app-content').style.display = 'flex';
                 document.getElementById('id_kod').value = user;
