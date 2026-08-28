@@ -758,16 +758,13 @@
     </div>
 
     <script>
-       // Mapa hešovanih ID kodova i hešovanih lozinki
-        // Format: "HASH_ID": "HASH_LOZINKE"
+        // Mapa hešovanih korisnika (HASH_ID: HASH_LOZINKE)
         const validUsers = {
-            // Korisnik 1 (ID: "1" | Lozinka: "")
-            "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-
-            // Korisnik 2 (Vrednosti iz vašeg drugog bloka)
+            // Prvi korisnik
+            "0d59691515de478f64d35f455f424dad990861b1e5dc6d95f7bc22a97614a6af": "b05b51bd67b609c9c934a3c9a3d05230b701807983e5257f65957fe089ca9ba3",
+            // Drugi korisnik
             "a903182ff46826b97f89225c8a7f2d2be43bcf81c676b59731b1ee964cc50ffc": "31dd3d260bd7e904a35b0c649677d3734b3488b37971c1e0975a53d68937fc51"
         };
-
 
         async function sha256(str) {
             const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
@@ -784,7 +781,8 @@
             let userHash = await sha256(user);
             let passHash = await sha256(pass);
 
-            if (userHash === allowedIdHash && passHash === allowedPassHash) {
+            // Proverava da li postoji heširani ID u mapi i da li se lozinka poklapa
+            if (validUsers[userHash] && validUsers[userHash] === passHash) {
                 document.getElementById('login-overlay').style.display = 'none';
                 document.getElementById('app-content').style.display = 'flex';
                 document.getElementById('id_kod').value = user;
