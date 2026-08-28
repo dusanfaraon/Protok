@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="sr-Cyrrl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дневни извештај наплатне станице</title>
+    <!-- Eksterne biblioteke za PDF generisanje -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, "Helvetica Neue", sans-serif;
+            font-size: 11px;
+        }
+
+        body {
+            background-color: #525659;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* LOGIN STILOVI SA ZVANIČNIM LOGOTIPOM I ANALITIKOM */
+        #login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .login-box {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            width: 340px;
+            text-align: center;
+        }
+
+        .login-logo {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 12px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .login-logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .login-company {
+            font-size: 11px;
+            font-weight: bold;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .login-box h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        /* DASHBOARD ANALITIKA NA LOGINU */
+        .analytics-preview {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: center;
+        }
+
+        .analytics-title {
+            font-size: 11px;
+            font-weight: bold;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .analytics-status {
+            color: #16a34a;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 12px;
+            text-align: left !important;
+            background: #fff;
+        }
+
+        .login-box input:focus {
+            border-color: #003366;
+            outline: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            background-color: #003366;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+
+        .login-btn:hover {
+            background-color: #002244;
+        }
+
+        #login-error {
+            color: #dc2626;
+            font-size: 11px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* GLAVNA APLIKACIJA */
+        #app-content {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .controls {
+            width: 210mm;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            background-color: #003d82;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+        }
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        .btn-secondary {
+            background-color: #4a5568;
+        }
+        .btn-secondary:hover {
+            background-color: #2d3748;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 12mm 15mm;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 3px 4px;
+            text-align: center;
+            vertical-align: middle;
+            height: 22px;
+        }
+
+        .header-table td {
+            font-weight: bold;
+        }
+
+        .header-title {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .sub-header {
+            font-size: 8px;
+            font-weight: normal;
+        }
+
+        .section-margin {
+            margin-top: 15px;
+        }
+
+        .text-left {
+            text-align: left;
+            padding-left: 6px;
+        }
+
+        .text-right {
+            text-align: right;
+            padding-right: 6px;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 11px;
+            text-align: right;
+            padding-right: 4px;
+        }
+
+        /* Tekstualna polja poravnata levo */
+        #datum, #kod_ns, #naziv_ns, #id_kod, #ime_prezime, #potpis {
+            text-align: center;
+            padding-right: 0;
+        }
+
+        .signature-table td {
+            border: none;
+        }
+
+        .border-bottom-only {
+            border-bottom: 1px solid #000 !important;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+                margin: 0;
+            }
+            #login-overlay {
+                display: none !important;
+            }
+            .controls {
+                display: none;
+            }
+            .page {
+                box-shadow: none;
+                width: 100%;
+                padding: 12mm 15mm;
+                margin: 0;
+            }
+            input {
+                border: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN EKRAN SA ORGINALNIM LOGOOM I ANALITIKOM -->
+    <div id="login-overlay">
+        <div class="login-box">
+            <div class="login-logo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 10 10 L 90 10 L 90 58 L 10 58 Z" fill="#003366" />
+                    <path d="M 50 15 L 77 58 L 23 58 Z" fill="#ffffff" />
+                    <rect x="48.5" y="18" width="3" height="4" fill="#003366" />
+                    <rect x="48.2" y="25" width="3.6" height="5" fill="#003366" />
+                    <rect x="47.8" y="33" width="4.4" height="6" fill="#003366" />
+                    <rect x="47.2" y="42" width="5.6" height="7" fill="#003366" />
+                    <rect x="46.5" y="52" width="7" height="6" fill="#003366" />
+                    
+                    <path d="M 10 60 L 90 60 L 90 90 L 80 90 L 64 66 L 36 66 L 20 90 L 10 90 Z" fill="#e31e24" />
+                    
+                    <path d="M 37 66 L 63 66 L 68 90 L 32 90 Z" fill="#ffffff" />
+                    <rect x="46.5" y="66" width="7" height="6" fill="#003366" />
+                    <rect x="46" y="75" width="8" height="7" fill="#003366" />
+                    <rect x="45.5" y="85" width="9" height="5" fill="#003366" />
+
+                    <path d="M 30 52 L 70 52 L 70 59 L 41 59 L 41 70 L 70 70 L 70 77 L 30 77 Z" fill="#003366" />
+                </svg>
+            </div>
+            <div class="login-company">Putevi Srbije d.o.o</div>
+            <h3>Пријава на систем</h3>
+
+            <div class="analytics-preview">
+                <span class="analytics-title">Аналитика протока</span>
+                <span class="analytics-status">● Систем активан</span>
+            </div>
+
+            <input type="text" id="login_id" placeholder="Унесите ИД код">
+            <input type="password" id="login_pass" placeholder="Унесите лозинку">
+            <button class="login-btn" onclick="checkLogin()">Пријави се</button>
+            <div id="login-error">Неисправан ИД код или лозинка!</div>
+        </div>
+    </div>
+
+    <!-- SADRZAJ APLIKACIJE -->
+    <div id="app-content">
+        <div class="controls">
+            <button class="btn btn-secondary" onclick="resetForm()">Освежи / Очисти</button>
+            <button class="btn btn-success" onclick="savePdf()">Сачувај као PDF</button>
+            <button class="btn" onclick="printDoc()">Штампај</button>
+        </div>
+
+        <div class="page" id="report-page">
+            <!-- ZAGLAVLJE -->
+            <table class="header-table">
+                <colgroup>
+                    <col style="width: 28%;">
+                    <col style="width: 47%;">
+                    <col style="width: 25%;">
+                </colgroup>
+                <tr>
+                    <td style="font-size: 7px; text-align: center; line-height: 1.1;">
+                        ДРУШТВО С ОГРАНИЧЕНОМ ОДГОВОРНОШЋУ<br>
+                        <strong>"ПУТЕВИ СРБИЈЕ" БЕОГРАД</strong>
+                    </td>
+                    <td class="header-title">Дневни извештај наплатне станице</td>
+                    <td></td>
+                </tr>
+            </table>
+
+            <!-- ODSEK I DATUM -->
+            <table class="section-margin" style="border: none;">
+                <colgroup>
+                    <col style="width: 12%;">
+                    <col style="width: 36%;">
+                    <col style="width: 12%;">
+                    <col style="width: 15%;">
+                    <col style="width: 25%;">
+                </colgroup>
+                <tr style="border: none;">
+                    <td class="bold text-left" style="border: none; font-size: 12px;">ОДСЕК</td>
+                    <td class="bold text-left" style="border: none; font-size: 12px;">Београд-Шид</td>
+                    <td style="border: none;"></td>
+                    <td style="border: none;"></td>
+                    <td style="border: none;"></td>
+                </tr>
+                <tr style="border: none; height: 10px;"></tr>
+                <tr style="border: none;">
+                    <td class="text-left" style="border: none;">Датум:</td>
+                    <td style="border: 1px solid #000;"><input type="text" id="datum"></td>
+                    <td style="border: none;"></td>
+                    <td style="border: 1px solid #000;"><input type="text" id="kod_ns"></td>
+                    <td style="border: 1px solid #000;"><input type="text" id="naziv_ns"></td>
+                </tr>
+                <tr style="border: none;">
+                    <td style="border: none;"></td>
+                    <td style="border: none;"></td>
+                    <td style="border: none;"></td>
+                    <td class="sub-header" style="border: none;">код НС</td>
+                    <td class="sub-header" style="border: none;">назив НС</td>
+                </tr>
+            </table>
+
+            <!-- ULAZ TABELA -->
+            <table class="section-margin" id="tabela-ulaz">
+                <colgroup>
+                    <col style="width: 25%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                </colgroup>
+                <thead>
+                    <tr class="bold">
+                        <td>улаз</td>
+                        <td>I</td>
+                        <td>II</td>
+                        <td>III</td>
+                        <td>IV</td>
+                        <td>Укупно</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="text-left">ИЗДАТО у ауто р.р.</td>
+                        <td><input type="text" class="num-input u-row-0 u-col-0" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-0 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-0 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-0 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
+                        <td class="bold text-right" id="u-row-sum-0"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">ИЗДАТО сумњивих</td>
+                        <td><input type="text" class="num-input u-row-1 u-col-0" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-1 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-1 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-1 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
+                        <td class="bold text-right" id="u-row-sum-1"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">ТАГ улаз</td>
+                        <td><input type="text" class="num-input u-row-2 u-col-0" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-2 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-2 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-2 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
+                        <td class="bold text-right" id="u-row-sum-2"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">ИЗДАТО У РЕЗ. .р.р.</td>
+                        <td><input type="text" class="num-input u-row-3 u-col-0" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-3 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-3 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-3 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
+                        <td class="bold text-right" id="u-row-sum-3"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">ОДБЕГ на улазу</td>
+                        <td><input type="text" class="num-input u-row-4 u-col-0" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-4 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-4 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
+                        <td><input type="text" class="num-input u-row-4 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
+                        <td class="bold text-right" id="u-row-sum-4"></td>
+                    </tr>
+                    <tr class="bold">
+                        <td class="text-left">УКУПНО на улазу</td>
+                        <td class="text-right" id="u-col-sum-0"></td>
+                        <td class="text-right" id="u-col-sum-1"></td>
+                        <td class="text-right" id="u-col-sum-2"></td>
+                        <td class="text-right" id="u-col-sum-3"></td>
+                        <td class="text-right" id="u-total-all"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- IZLAZ TABELA -->
+            <table class="section-margin" id="tabela-izlaz">
+                <colgroup>
+                    <col style="width: 25%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                </colgroup>
+                <thead>
+                    <tr class="bold">
+                        <td>излаз</td>
+                        <td>I</td>
+                        <td>II</td>
+                        <td>III</td>
+                        <td>IV</td>
+                        <td>Укупно</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="text-left">НАПЛАЋЕНО у ауто р.р.</td>
+                        <td><input type="text" class="num-input i-row-0 i-col-0" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-0 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-0 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-0 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td class="bold text-right" id="i-row-sum-0"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">БЕСПЛАТНЕ</td>
+                        <td><input type="text" class="num-input i-row-1 i-col-0" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-1 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-1 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-1 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td class="bold text-right" id="i-row-sum-1"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">ОДБЕГ на наплати</td>
+                        <td><input type="text" class="num-input i-row-2 i-col-0" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-2 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-2 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-2 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td class="bold text-right" id="i-row-sum-2"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">ТАГ НАПЛАТА</td>
+                        <td><input type="text" class="num-input i-row-3 i-col-0" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-3 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-3 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-3 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td class="bold text-right" id="i-row-sum-3"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">Ручна наплата ТАГ</td>
+                        <td><input type="text" class="num-input i-row-4 i-col-0" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-4 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-4 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-4 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td class="bold text-right" id="i-row-sum-4"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">НАПЛАЋЕНО у РЕЗ. р.р.</td>
+                        <td><input type="text" class="num-input i-row-5 i-col-0" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-5 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-5 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td><input type="text" class="num-input i-row-5 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                        <td class="bold text-right" id="i-row-sum-5"></td>
+                    </tr>
+                    <tr class="bold">
+                        <td class="text-left">УКУПНО на излазу</td>
+                        <td class="text-right" id="i-col-sum-0"></td>
+                        <td class="text-right" id="i-col-sum-1"></td>
+                        <td class="text-right" id="i-col-sum-2"></td>
+                        <td class="text-right" id="i-col-sum-3"></td>
+                        <td class="text-right" id="i-total-all"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- PREKATEGORIZACIJA -->
+            <table class="section-margin" id="tabela-prekat">
+                <colgroup>
+                    <col style="width: 25%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                </colgroup>
+                <thead>
+                    <tr class="bold">
+                        <td>прекатегоризација</td>
+                        <td>I</td>
+                        <td>II</td>
+                        <td>III</td>
+                        <td>IV</td>
+                        <td>Укупно</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="bold">НА</td>
+                        <td><input type="text" class="num-input p-row-0" onchange="evalInput(this); calcPrekat()"></td>
+                        <td><input type="text" class="num-input p-row-0" onchange="evalInput(this); calcPrekat()"></td>
+                        <td><input type="text" class="num-input p-row-0" onchange="evalInput(this); calcPrekat()"></td>
+                        <td><input type="text" class="num-input p-row-0" onchange="evalInput(this); calcPrekat()"></td>
+                        <td class="bold text-right" id="p-row-sum-0"></td>
+                    </tr>
+                    <tr>
+                        <td class="bold">СА</td>
+                        <td><input type="text" class="num-input p-row-1" onchange="evalInput(this); calcPrekat()"></td>
+                        <td><input type="text" class="num-input p-row-1" onchange="evalInput(this); calcPrekat()"></td>
+                        <td><input type="text" class="num-input p-row-1" onchange="evalInput(this); calcPrekat()"></td>
+                        <td><input type="text" class="num-input p-row-1" onchange="evalInput(this); calcPrekat()"></td>
+                        <td class="bold text-right" id="p-row-sum-1"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- PLATNE I PRETPOLATNE KARTE -->
+            <table class="section-margin">
+                <colgroup>
+                    <col style="width: 25%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                </colgroup>
+                <tbody>
+                    <tr>
+                        <td class="text-left">ПЛАТНЕ ПОС-КАРТЕ</td>
+                        <td><input type="text" class="num-input pos-col" onchange="evalInput(this); calcPosCards()"></td>
+                        <td><input type="text" class="num-input pos-col" onchange="evalInput(this); calcPosCards()"></td>
+                        <td><input type="text" class="num-input pos-col" onchange="evalInput(this); calcPosCards()"></td>
+                        <td><input type="text" class="num-input pos-col" onchange="evalInput(this); calcPosCards()"></td>
+                        <td class="bold text-right" id="pos-cards-total"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">ПРЕТПЛАТНЕ КАРТЕ</td>
+                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- VALUTE I DOPUNE -->
+            <table class="section-margin">
+                <colgroup>
+                    <col style="width: 16.66%;">
+                    <col style="width: 16.66%;">
+                    <col style="width: 16.66%;">
+                    <col style="width: 16.66%;">
+                    <col style="width: 16.66%;">
+                    <col style="width: 16.7%;">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <td>ДИН ( готовина )</td>
+                        <td>ТАГ-ДИНАРИ</td>
+                        <td>ДИН-претплатни</td>
+                        <td>ДИН-платне</td>
+                        <td>ДОПУНА-ТАГ</td>
+                        <td>ЕУРИ</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="text" class="num-input" id="din_gotovina" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" id="tag_dinari" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" id="din_pretplatni" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" id="din_platne" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" id="dopuna_tag" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- GRADSKЕ KARTE, RRR DINOVI/EURI, DOPUNA TAGA I UKUPNO DIN -->
+            <table class="section-margin">
+                <colgroup>
+                    <col style="width: 25%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 30%;">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <td>Градске карте</td>
+                        <td>РРР Дин</td>
+                        <td>РРР Еури</td>
+                        <td class="bold" style="font-size: 8px;">ДОПУНА ТАГА ПЛАТНОМ КАРТИЦОМ</td>
+                        <td class="bold">УКУПНО ДИН.</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="text" class="num-input" id="gradske_karte" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" id="rrr_din" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" id="rrr_eur" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" id="dopuna_platnom" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input bold" id="ukupno_din_input" onchange="evalInput(this)"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- OSTALE NA IZDAVANJU I MOTOCIKLI -->
+            <table class="section-margin">
+                <colgroup>
+                    <col style="width: 25%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                </colgroup>
+                <tbody>
+                    <tr>
+                        <td class="text-left">остале на издавању</td>
+                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">Мотоцикли</td>
+                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                        <td class="bold">0</td>
+                        <td class="bold">0</td>
+                        <td class="bold">0</td>
+                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- POTPIS SECTION -->
+            <table class="section-margin signature-table" style="margin-top: 25px;">
+                <colgroup>
+                    <col style="width: 12%;">
+                    <col style="width: 18%;">
+                    <col style="width: 5%;">
+                    <col style="width: 35%;">
+                    <col style="width: 5%;">
+                    <col style="width: 25%;">
+                </colgroup>
+                <tbody>
+                    <tr>
+                        <td class="text-left bold">ПОПУНИО :</td>
+                        <td class="border-bottom-only"><input type="text" id="id_kod"></td>
+                        <td></td>
+                        <td class="border-bottom-only"><input type="text" id="ime_prezime"></td>
+                        <td></td>
+                        <td class="border-bottom-only"><input type="text" id="potpis"></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td class="sub-header">ид-код</td>
+                        <td></td>
+                        <td class="sub-header">ИМЕ И ПРЕЗИМЕ</td>
+                        <td></td>
+                        <td class="sub-header">ПОТПИС</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- OZNAKA OBRASCA -->
+            <div style="margin-top: 15px;">
+                <table style="width: 220px; border: 1px solid #000;">
+                    <tr>
+                        <td class="bold text-left" style="height: 18px; font-size: 10px;">ФМ. 850.51.025</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const validUsers = {
+            "3363": "020699",
+        };
+
+        function checkLogin() {
+            let user = document.getElementById('login_id').value.trim();
+            let pass = document.getElementById('login_pass').value.trim();
+            let errorDiv = document.getElementById('login-error');
+
+            if (validUsers[user] && validUsers[user] === pass) {
+                document.getElementById('login-overlay').style.display = 'none';
+                document.getElementById('app-content').style.display = 'flex';
+                document.getElementById('id_kod').value = user;
+            } else {
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        document.getElementById('login_pass').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkLogin();
+            }
+        });
+
+        // Event listener za navigaciju tasterom Enter na poljima izveštaja
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.id !== 'login_id' && e.target.id !== 'login_pass') {
+                e.preventDefault();
+                
+                // Izračunaj izraz ako postoji
+                evalInput(e.target);
+                if (typeof e.target.onchange === 'function') {
+                    e.target.onchange();
+                }
+
+                // Nađi sva vidljiva input polja
+                const inputs = Array.from(document.querySelectorAll('#report-page input[type="text"]'));
+                const currentIndex = inputs.indexOf(e.target);
+                
+                if (currentIndex > -1 && currentIndex < inputs.length - 1) {
+                    inputs[currentIndex + 1].focus();
+                    inputs[currentIndex + 1].select();
+                }
+            }
+        });
+
+        function evalInput(el) {
+            let val = el.value.trim();
+            if (val.includes('+')) {
+                let parts = val.split('+');
+                let sum = 0;
+                parts.forEach(p => {
+                    let n = parseFloat(p.replace(',', '.'));
+                    if (!isNaN(n)) sum += n;
+                });
+                el.value = sum;
+            }
+        }
+
+        function getVal(selector) {
+            let el = typeof selector === 'string' ? document.querySelector(selector) : selector;
+            if (!el) return 0;
+            let v = parseFloat(el.value.replace(',', '.'));
+            return isNaN(v) ? 0 : v;
+        }
+
+        function setTxt(id, val) {
+            document.getElementById(id).innerText = val === 0 ? '' : val.toLocaleString('sr-RS');
+        }
+
+        function calcUlaz() {
+            let colTotals = [0, 0, 0, 0];
+            let grandTotal = 0;
+
+            for (let r = 0; r < 5; r++) {
+                let rowSum = 0;
+                for (let c = 0; c < 4; c++) {
+                    let val = getVal('.u-row-' + r + '.u-col-' + c);
+                    rowSum += val;
+                    colTotals[c] += val;
+                }
+                setTxt('u-row-sum-' + r, rowSum);
+                grandTotal += rowSum;
+            }
+
+            for (let c = 0; c < 4; c++) {
+                setTxt('u-col-sum-' + c, colTotals[c]);
+            }
+            setTxt('u-total-all', grandTotal);
+        }
+
+        function calcIzlaz() {
+            let colTotals = [0, 0, 0, 0];
+            let grandTotal = 0;
+
+            for (let r = 0; r < 6; r++) {
+                let rowSum = 0;
+                for (let c = 0; c < 4; c++) {
+                    let val = getVal('.i-row-' + r + '.i-col-' + c);
+                    rowSum += val;
+                    colTotals[c] += val;
+                }
+                setTxt('i-row-sum-' + r, rowSum);
+                grandTotal += rowSum;
+            }
+
+            for (let c = 0; c < 4; c++) {
+                setTxt('i-col-sum-' + c, colTotals[c]);
+            }
+            setTxt('i-total-all', grandTotal);
+        }
+
+        function calcPrekat() {
+            for (let r = 0; r < 2; r++) {
+                let inputs = document.querySelectorAll('.p-row-' + r);
+                let sum = 0;
+                inputs.forEach(inp => sum += getVal(inp));
+                setTxt('p-row-sum-' + r, sum);
+            }
+        }
+
+        function calcPosCards() {
+            let inputs = document.querySelectorAll('.pos-col');
+            let sum = 0;
+            inputs.forEach(inp => sum += getVal(inp));
+            setTxt('pos-cards-total', sum);
+        }
+
+        function resetForm() {
+            document.querySelectorAll('#app-content input').forEach(i => i.value = '');
+            calcUlaz();
+            calcIzlaz();
+            calcPrekat();
+            calcPosCards();
+        }
+
+        function printDoc() {
+            if (document.activeElement && typeof document.activeElement.blur === 'function') {
+                document.activeElement.blur();
+            }
+            setTimeout(() => {
+                window.print();
+            }, 100);
+        }
+
+        function savePdf() {
+            if (document.activeElement && typeof document.activeElement.blur === 'function') {
+                document.activeElement.blur();
+            }
+
+            setTimeout(() => {
+                const element = document.getElementById('report-page');
+                let datum = document.getElementById('datum').value.trim();
+                let ns = document.getElementById('naziv_ns').value.trim();
+                
+                let fileName = "Dnevni_izvestaj";
+                if (ns) fileName += "_" + ns;
+                if (datum) fileName += "_" + datum;
+                fileName += ".pdf";
+
+                html2canvas(element, {
+                    scale: 2,
+                    useCORS: true,
+                    logging: false
+                }).then(canvas => {
+                    const imgData = canvas.toDataURL('image/jpeg', 1.0);
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF('p', 'mm', 'a4');
+                    
+                    const imgWidth = 210; 
+                    const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                    
+                    pdf.addImage(imgData, 'JPEG', 0, 0, imgWidth, imgHeight);
+                    pdf.save(fileName);
+                }).catch(err => {
+                    console.error("Greska pri kreiranju PDF-a:", err);
+                    window.print();
+                });
+            }, 100);
+        }
+    </script>
+</body>
+</html>
