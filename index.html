@@ -195,11 +195,20 @@
 
         .page {
             width: 210mm;
-            min-height: 297mm;
-            padding: 2.5cm 10mm 12mm 10mm;
+            height: 297mm;
+            padding: 2.5cm 10mm 15mm 10mm;
             background: white;
             box-shadow: 0 4px 10px rgba(0,0,0,0.3);
             position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .page-content-wrapper {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
         }
 
         table {
@@ -210,10 +219,10 @@
 
         th, td {
             border: 1px solid #000;
-            padding: 3px 4px;
+            padding: 2px 4px;
             text-align: center;
             vertical-align: middle;
-            height: 22px;
+            height: 20px;
         }
 
         /* Stil za 1a kolonu */
@@ -227,11 +236,13 @@
 
         .header-table td {
             font-weight: bold;
+            vertical-align: top;
         }
 
         .header-title {
             font-size: 13px;
             font-weight: bold;
+            vertical-align: middle !important;
         }
 
         .sub-header {
@@ -240,7 +251,7 @@
         }
 
         .section-margin {
-            margin-top: 0.5cm;
+            margin-top: 0.3cm;
         }
 
         .text-left {
@@ -300,7 +311,8 @@
             .page {
                 box-shadow: none;
                 width: 100%;
-                padding: 2.5cm 10mm 12mm 10mm;
+                height: 297mm;
+                padding: 2.5cm 10mm 15mm 10mm;
                 margin: 0;
             }
             input {
@@ -365,394 +377,403 @@
         </div>
 
         <div class="page" id="report-page">
-            <!-- ZAGLAVLJE (19cm x 1.5cm) -->
-            <table class="header-table" style="width: 19cm; height: 1.5cm; margin-left: auto; margin-right: auto;">
-                <colgroup>
-                    <col style="width: 28%;">
-                    <col style="width: 47%;">
-                    <col style="width: 25%;">
-                </colgroup>
-                <tr>
-                    <td style="font-size: 7px; text-align: center; line-height: 1.1;">
-                        ДРУШТВО С ОГРАНИЧЕНОМ ОДГОВОРНОШЋУ<br>
-                        <strong>"ПУТЕВИ СРБИЈЕ" БЕОГРАД</strong>
-                    </td>
-                    <td class="header-title">Дневни извештај наплатне станице</td>
-                    <td></td>
-                </tr>
-            </table>
-
-            <!-- ODSEK I DATUM -->
-            <table class="section-margin" style="border: none;">
-                <colgroup>
-                    <col style="width: 12%;">
-                    <col style="width: 36%;">
-                    <col style="width: 12%;">
-                    <col style="width: 15%;">
-                    <col style="width: 25%;">
-                </colgroup>
-                <tr style="border: none;">
-                    <td class="bold text-left" style="border: none; font-size: 12px;">ОДСЕК</td>
-                    <td class="bold text-left" style="border: none; font-size: 12px;">Београд-Шид</td>
-                    <td style="border: none;"></td>
-                    <td style="border: none;"></td>
-                    <td style="border: none;"></td>
-                </tr>
-                <tr style="border: none; height: 10px;"></tr>
-                <tr style="border: none;">
-                    <td class="text-left" style="border: none;">Датум:</td>
-                    <td style="border: 1px solid #000;"><input type="text" id="datum"></td>
-                    <td style="border: none;"></td>
-                    <td style="border: 1px solid #000;"><input type="text" id="kod_ns"></td>
-                    <td style="border: 1px solid #000;"><input type="text" id="naziv_ns"></td>
-                </tr>
-                <tr style="border: none;">
-                    <td style="border: none;"></td>
-                    <td style="border: none;"></td>
-                    <td style="border: none;"></td>
-                    <td class="sub-header" style="border: none;">код НС</td>
-                    <td class="sub-header" style="border: none;">назив НС</td>
-                </tr>
-            </table>
-
-            <!-- 1. ULAZ TABELA (19cm x 3.5cm, razmak 1.5cm) -->
-            <table id="tabela-ulaz" style="width: 19cm; height: 3.5cm; margin-top: 15px; margin-bottom: 1.5cm; margin-left: auto; margin-right: auto;">
-                <thead>
-                    <tr class="bold">
-                        <td style="width: 25%;">улаз</td>
-                        <td>I</td>
-                        <td>II</td>
-                        <td>III</td>
-                        <td>IV</td>
-                        <td class="col-1a" style="width: 10%;"></td>
-                        <td style="width: 15%;">Укупно</td>
-                    </tr>
-                </thead>
-                <tbody>
+            <div class="page-content-wrapper">
+                <!-- ZAGLAVLJE -->
+                <table class="header-table" style="width: 19cm; height: 1.4cm; margin-left: auto; margin-right: auto;">
+                    <colgroup>
+                        <col style="width: 28%;">
+                        <col style="width: 47%;">
+                        <col style="width: 25%;">
+                    </colgroup>
                     <tr>
-                        <td class="text-left">ИЗДАТО у ауто р.р.</td>
-                        <td><input type="text" class="num-input u-row-0 u-col-0" id="u-r0-c0" onchange="evalInput(this); calcUlaz()"></td>
-                        <td><input type="text" class="num-input u-row-0 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
-                        <td><input type="text" class="num-input u-row-0 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
-                        <td><input type="text" class="num-input u-row-0 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
-                        <td class="col-1a"></td>
-                        <td class="bold text-right" id="u-row-sum-0"></td>
-                    </tr>
-                    <tr>
-                        <td class="text-left">ИЗДАТО сумњивих</td>
-                        <td><input type="text" class="num-input u-row-1 u-col-0" id="u-r1-c0" onchange="evalInput(this); calcUlaz()"></td>
-                        <td><input type="text" class="num-input u-row-1 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
-                        <td><input type="text" class="num-input u-row-1 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
-                        <td><input type="text" class="num-input u-row-1 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
-                        <td class="col-1a"></td>
-                        <td class="bold text-right" id="u-row-sum-1"></td>
-                    </tr>
-                    <tr>
-                        <td class="text-left">ТАГ улаз</td>
-                        <td><input type="text" class="num-input u-row-2 u-col-0" id="u-r2-c0" onchange="evalInput(this); calcUlaz()"></td>
-                        <td><input type="text" class="num-input u-row-2 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
-                        <td><input type="text" class="num-input u-row-2 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
-                        <td><input type="text" class="num-input u-row-2 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
-                        <td class="col-1a"></td>
-                        <td class="bold text-right" id="u-row-sum-2"></td>
-                    </tr>
-                    <tr>
-                        <td class="text-left">ИЗДАТО У РЕЗ. .р.р.</td>
-                        <td><input type="text" class="num-input u-row-3 u-col-0" id="u-r3-c0" onchange="evalInput(this); calcUlaz()"></td>
-                        <td><input type="text" class="num-input u-row-3 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
-                        <td><input type="text" class="num-input u-row-3 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
-                        <td><input type="text" class="num-input u-row-3 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
-                        <td class="col-1a"></td>
-                        <td class="bold text-right" id="u-row-sum-3"></td>
-                    </tr>
-                    <tr>
-                        <td class="text-left">ОДБЕГ na улазу</td>
-                        <td><input type="text" class="num-input u-row-4 u-col-0" id="u-r4-c0" onchange="evalInput(this); calcUlaz()"></td>
-                        <td><input type="text" class="num-input u-row-4 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
-                        <td><input type="text" class="num-input u-row-4 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
-                        <td><input type="text" class="num-input u-row-4 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
-                        <td class="col-1a"></td>
-                        <td class="bold text-right" id="u-row-sum-4"></td>
-                    </tr>
-                    <tr class="bold">
-                        <td class="text-left">УКУПНО на улазу</td>
-                        <td class="text-right" id="u-col-sum-0"></td>
-                        <td class="text-right" id="u-col-sum-1"></td>
-                        <td class="text-right" id="u-col-sum-2"></td>
-                        <td class="text-right" id="u-col-sum-3"></td>
-                        <td class="col-1a text-right"></td>
-                        <td class="text-right" id="u-total-all"></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <!-- 2. IZLAZ TABELA (19cm x 4cm, razmak 0.5cm) -->
-            <table id="tabela-izlaz" style="width: 19cm; height: 4cm; margin-bottom: 0.5cm; margin-left: auto; margin-right: auto;">
-                <thead>
-                    <tr class="bold">
-                        <td style="width: 25%;">излаз</td>
-                        <td>I</td>
-                        <td>II</td>
-                        <td>III</td>
-                        <td>IV</td>
-                        <td class="col-1a" style="width: 10%;">1a</td>
-                        <td style="width: 15%;">Укупно</td>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="text-left">НАПЛАЋЕНО у ауто р.р.</td>
-                        <td><input type="text" class="num-input i-row-0 i-col-0" id="i-r0-c0" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-0 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-0 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-0 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td class="col-1a"><input type="text" class="num-input i-row-0 i-col-1a" onchange="evalInput(this); handle1a('i', 0)"></td>
-                        <td class="bold text-right" id="i-row-sum-0"></td>
-                    </tr>
-                    <tr>
-                        <td class="text-left">БЕСПЛАТНЕ</td>
-                        <td><input type="text" class="num-input i-row-1 i-col-0" id="i-r1-c0" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-1 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-1 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-1 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td class="col-1a"><input type="text" class="num-input i-row-1 i-col-1a" onchange="evalInput(this); handle1a('i', 1)"></td>
-                        <td class="bold text-right" id="i-row-sum-1"></td>
-                    </tr>
-                    <tr>
-                        <td class="text-left">ОДБЕГ на наплати</td>
-                        <td><input type="text" class="num-input i-row-2 i-col-0" id="i-r2-c0" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-2 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-2 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-2 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td class="col-1a"><input type="text" class="num-input i-row-2 i-col-1a" onchange="evalInput(this); handle1a('i', 2)"></td>
-                        <td class="bold text-right" id="i-row-sum-2"></td>
-                    </tr>
-                    <tr>
-                        <td class="text-left">ТАГ НАПЛАТА</td>
-                        <td><input type="text" class="num-input i-row-3 i-col-0" id="i-r3-c0" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-3 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-3 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-3 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td class="col-1a"><input type="text" class="num-input i-row-3 i-col-1a" onchange="evalInput(this); handle1a('i', 3)"></td>
-                        <td class="bold text-right" id="i-row-sum-3"></td>
-                    </tr>
-                    <tr>
-                        <td class="text-left">Ручна наплата ТАГ</td>
-                        <td><input type="text" class="num-input i-row-4 i-col-0" id="i-r4-c0" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-4 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-4 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-4 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td class="col-1a"><input type="text" class="num-input i-row-4 i-col-1a" onchange="evalInput(this); handle1a('i', 4)"></td>
-                        <td class="bold text-right" id="i-row-sum-4"></td>
-                    </tr>
-                    <tr>
-                        <td class="text-left">НАПЛАЋЕНО у РЕЗ. р.р.</td>
-                        <td><input type="text" class="num-input i-row-5 i-col-0" id="i-r5-c0" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-5 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-5 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td><input type="text" class="num-input i-row-5 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
-                        <td class="col-1a"><input type="text" class="num-input i-row-5 i-col-1a" onchange="evalInput(this); handle1a('i', 5)"></td>
-                        <td class="bold text-right" id="i-row-sum-5"></td>
-                    </tr>
-                    <tr class="bold">
-                        <td class="text-left">УКУПНО на излазу</td>
-                        <td class="text-right" id="i-col-sum-0"></td>
-                        <td class="text-right" id="i-col-sum-1"></td>
-                        <td class="text-right" id="i-col-sum-2"></td>
-                        <td class="text-right" id="i-col-sum-3"></td>
-                        <td class="col-1a text-right"></td>
-                        <td class="text-right" id="i-total-all"></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <!-- 3. PREKATEGORIZACIJA (19cm x 1.5cm, razmak 0.5cm) -->
-            <table id="tabela-prekat" style="width: 19cm; height: 1.5cm; margin-bottom: 0.5cm; margin-left: auto; margin-right: auto;">
-                <thead>
-                    <tr class="bold">
-                        <td style="width: 25%;">прекатегоризација</td>
-                        <td>I</td>
-                        <td>II</td>
-                        <td>III</td>
-                        <td>IV</td>
-                        <td class="col-1a" style="width: 10%;">1a</td>
-                        <td style="width: 15%;">Укупно</td>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="bold">НА</td>
-                        <td><input type="text" class="num-input p-row-0 p-col-0" id="p-r0-c0" onchange="evalInput(this); calcPrekat()"></td>
-                        <td><input type="text" class="num-input p-row-0 p-col-1" onchange="evalInput(this); calcPrekat()"></td>
-                        <td><input type="text" class="num-input p-row-0 p-col-2" onchange="evalInput(this); calcPrekat()"></td>
-                        <td><input type="text" class="num-input p-row-0 p-col-3" onchange="evalInput(this); calcPrekat()"></td>
-                        <td class="col-1a"><input type="text" class="num-input p-row-0 p-col-1a" onchange="evalInput(this); handle1a('p', 0)"></td>
-                        <td class="bold text-right" id="p-row-sum-0"></td>
-                    </tr>
-                    <tr>
-                        <td class="bold">СА</td>
-                        <td><input type="text" class="num-input p-row-1 p-col-0" id="p-r1-c0" onchange="evalInput(this); calcPrekat()"></td>
-                        <td><input type="text" class="num-input p-row-1 p-col-1" onchange="evalInput(this); calcPrekat()"></td>
-                        <td><input type="text" class="num-input p-row-1 p-col-2" onchange="evalInput(this); calcPrekat()"></td>
-                        <td><input type="text" class="num-input p-row-1 p-col-3" onchange="evalInput(this); calcPrekat()"></td>
-                        <td class="col-1a"><input type="text" class="num-input p-row-1 p-col-1a" onchange="evalInput(this); handle1a('p', 1)"></td>
-                        <td class="bold text-right" id="p-row-sum-1"></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <!-- 4. PLATNE I PRETPOLATNE KARTE (19cm x 1cm, razmak 0.5cm) -->
-            <table style="width: 19cm; height: 1cm; margin-bottom: 0.5cm; margin-left: auto; margin-right: auto;">
-                <tbody>
-                    <tr>
-                        <td class="text-left" style="width: 25%;">ПЛАТНЕ ПОС-КАРТЕ</td>
-                        <td><input type="text" class="num-input pos-col" id="pos-col-main" onchange="evalInput(this); calcPosCards()"></td>
-                        <td><input type="text" class="num-input pos-col" onchange="evalInput(this); calcPosCards()"></td>
-                        <td><input type="text" class="num-input pos-col" onchange="evalInput(this); calcPosCards()"></td>
-                        <td><input type="text" class="num-input pos-col" onchange="evalInput(this); calcPosCards()"></td>
-                        <td class="col-1a" style="width: 10%;"><input type="text" class="num-input pos-col-1a" onchange="evalInput(this); handleCard1a('pos')"></td>
-                        <td class="bold text-right" style="width: 15%;" id="pos-cards-total"></td>
-                    </tr>
-                    <tr>
-                        <td class="text-left" style="width: 25%;">ПРЕТПЛАТНЕ КАРТЕ</td>
-                        <td><input type="text" class="num-input pret-col" id="pret-col-main" onchange="evalInput(this); calcPretCards()"></td>
-                        <td><input type="text" class="num-input pret-col" onchange="evalInput(this); calcPretCards()"></td>
-                        <td><input type="text" class="num-input pret-col" onchange="evalInput(this); calcPretCards()"></td>
-                        <td><input type="text" class="num-input pret-col" onchange="evalInput(this); calcPretCards()"></td>
-                        <td class="col-1a" style="width: 10%;"><input type="text" class="num-input pret-col-1a" onchange="evalInput(this); handleCard1a('pret')"></td>
-                        <td class="bold text-right" style="width: 15%;" id="pret-cards-total"></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <!-- 5. VALUTE I DOPUNE (19cm x 1cm, razmak 0.5cm) -->
-            <table style="width: 19cm; height: 1cm; margin-bottom: 0.5cm; margin-left: auto; margin-right: auto;">
-                <colgroup>
-                    <col style="width: 16.66%;">
-                    <col style="width: 16.66%;">
-                    <col style="width: 16.66%;">
-                    <col style="width: 16.66%;">
-                    <col style="width: 16.66%;">
-                    <col style="width: 16.7%;">
-                </colgroup>
-                <thead>
-                    <tr>
-                        <td>ДИН ( готовина )</td>
-                        <td>ТАГ-ДИНАРИ</td>
-                        <td>ДИН-претплатни</td>
-                        <td>ДИН-платне</td>
-                        <td>ДОПУНА-ТАГ</td>
-                        <td>ЕУРИ</td>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><input type="text" class="num-input" id="din_gotovina" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" id="tag_dinari" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" id="din_pretplatni" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" id="din_платне" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" id="dopuna_tag" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <!-- 6. GRADSKЕ KARTE, RRR DINOVI/EURI... (19cm x 1cm, razmak 0.5cm) -->
-            <table style="width: 19cm; height: 1cm; margin-bottom: 0.5cm; margin-left: auto; margin-right: auto;">
-                <colgroup>
-                    <col style="width: 25%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 30%;">
-                </colgroup>
-                <thead>
-                    <tr>
-                        <td>Градске карте</td>
-                        <td>РРР Дин</td>
-                        <td>РРР Еури</td>
-                        <td class="bold" style="font-size: 8px;">ДОПУНА ТАГА ПЛАТНОМ КАРТИЦОМ</td>
-                        <td class="bold">УКУПНО ДИН.</td>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><input type="text" class="num-input" id="gradske_karte" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" id="rrr_din" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" id="rrr_eur" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" id="dopuna_platnom" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input bold" id="ukupno_din_input" onchange="evalInput(this)"></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <!-- 7. OSTALE NA IZDAVANJU I MOTOCIKLI (19cm x 1cm) -->
-            <table style="width: 19cm; height: 1cm; margin-bottom: 15px; margin-left: auto; margin-right: auto;">
-                <colgroup>
-                    <col style="width: 25%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                    <col style="width: 15%;">
-                </colgroup>
-                <tbody>
-                    <tr>
-                        <td class="text-left">остале на издавању</td>
-                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
-                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
-                    </tr>
-                    <tr>
-                        <td class="text-left">Мотоцикли</td>
-                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
-                        <td class="bold">0</td>
-                        <td class="bold">0</td>
-                        <td class="bold">0</td>
-                        <td><input type="text" class="num-input" onchange="evalInput(this)"></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <!-- POTPIS SECTION -->
-            <table class="section-margin signature-table" style="margin-top: 25px;">
-                <colgroup>
-                    <col style="width: 12%;">
-                    <col style="width: 18%;">
-                    <col style="width: 5%;">
-                    <col style="width: 35%;">
-                    <col style="width: 5%;">
-                    <col style="width: 25%;">
-                </colgroup>
-                <tbody>
-                    <tr>
-                        <td class="text-left bold">ПОПУНИО :</td>
-                        <td class="border-bottom-only"><input type="text" id="id_kod"></td>
+                        <td style="font-size: 7px; text-align: center; line-height: 1.1; font-weight: normal; padding-top: 14px;">
+                            ДРУШТВО С ОГРАНИЧЕНОМ ОДГОВОРНОШЋУ<br>
+                            <strong style="display: inline-block; width: 100%; text-align: center;">"ПУТЕВИ СРБИЈЕ" БЕОГРАД</strong>
+                        </td>
+                        <td class="header-title" style="text-align: center;">Дневни извештај наплатне станице</td>
                         <td></td>
-                        <td class="border-bottom-only"><input type="text" id="ime_prezime"></td>
-                        <td></td>
-                        <td class="border-bottom-only"><input type="text" id="potpis"></td>
-                    </tr>
-                    <tr>
-                        <td></td>
-                        <td class="sub-header">ид-код</td>
-                        <td></td>
-                        <td class="sub-header">ИМЕ И ПРЕЗИМЕ</td>
-                        <td></td>
-                        <td class="sub-header">ПОТПИС</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <!-- OZNAKA OBRASCA -->
-            <div style="margin-top: 15px;">
-                <table style="width: 220px; border: 1px solid #000;">
-                    <tr>
-                        <td class="bold text-left" style="height: 18px; font-size: 10px;">ФМ. 850.51.025</td>
                     </tr>
                 </table>
+
+                <!-- ODSEK I DATUM -->
+                <table class="section-margin" style="border: none; width: 19cm; margin-left: auto; margin-right: auto;">
+                    <colgroup>
+                        <col style="width: 12%;">
+                        <col style="width: 36%;">
+                        <col style="width: 12%;">
+                        <col style="width: 15%;">
+                        <col style="width: 25%;">
+                    </colgroup>
+                    <tr style="border: none;">
+                        <td class="bold text-left" style="border: none; font-size: 11px;">ОДСЕК</td>
+                        <td class="text-left" style="border: none; border-bottom: 1px solid #000; font-size: 4mm;"><span style="font-size: 3mm; font-weight: bold;">Б</span>еоград-<span style="font-size: 3mm; font-weight: bold;">Ш</span>ид</td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                    </tr>
+                    <tr style="border: none; height: 7mm;"></tr>
+                    <tr style="border: none;">
+                        <td class="text-left" style="border: none;">Датум:</td>
+                        <td style="border: 1px solid #000;"><input type="text" id="datum"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: 1px solid #000;"><input type="text" id="kod_ns"></td>
+                        <td style="border: 1px solid #000;"><input type="text" id="naziv_ns"></td>
+                    </tr>
+                    <tr style="border: none;">
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td class="sub-header" style="border: none;">код НС</td>
+                        <td class="sub-header" style="border: none;">назив НС</td>
+                    </tr>
+                </table>
+
+                <!-- 1. ULAZ TABELA -->
+                <table id="tabela-ulaz" style="width: 19cm; margin-top: 8px; margin-bottom: 1.2cm; margin-left: auto; margin-right: auto;">
+                    <thead>
+                        <tr class="bold">
+                            <td style="width: 25%;">улаз</td>
+                            <td>I</td>
+                            <td>II</td>
+                            <td>III</td>
+                            <td>IV</td>
+                            <td class="col-1a" style="width: 10%;"></td>
+                            <td style="width: 15%;">Укупно</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-left">ИЗДАТО у ауто р.р.</td>
+                            <td><input type="text" class="num-input u-row-0 u-col-0" id="u-r0-c0" onchange="evalInput(this); calcUlaz()"></td>
+                            <td><input type="text" class="num-input u-row-0 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
+                            <td><input type="text" class="num-input u-row-0 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
+                            <td><input type="text" class="num-input u-row-0 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
+                            <td class="col-1a"></td>
+                            <td class="bold text-right" id="u-row-sum-0"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">ИЗДАТО сумњивих</td>
+                            <td><input type="text" class="num-input u-row-1 u-col-0" id="u-r1-c0" onchange="evalInput(this); calcUlaz()"></td>
+                            <td><input type="text" class="num-input u-row-1 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
+                            <td><input type="text" class="num-input u-row-1 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
+                            <td><input type="text" class="num-input u-row-1 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
+                            <td class="col-1a"></td>
+                            <td class="bold text-right" id="u-row-sum-1"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">ТАГ улаз</td>
+                            <td><input type="text" class="num-input u-row-2 u-col-0" id="u-r2-c0" onchange="evalInput(this); calcUlaz()"></td>
+                            <td><input type="text" class="num-input u-row-2 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
+                            <td><input type="text" class="num-input u-row-2 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
+                            <td><input type="text" class="num-input u-row-2 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
+                            <td class="col-1a"></td>
+                            <td class="bold text-right" id="u-row-sum-2"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">ИЗДАТО У РЕЗ. .р.р.</td>
+                            <td><input type="text" class="num-input u-row-3 u-col-0" id="u-r3-c0" onchange="evalInput(this); calcUlaz()"></td>
+                            <td><input type="text" class="num-input u-row-3 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
+                            <td><input type="text" class="num-input u-row-3 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
+                            <td><input type="text" class="num-input u-row-3 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
+                            <td class="col-1a"></td>
+                            <td class="bold text-right" id="u-row-sum-3"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">ОДБЕГ na улазу</td>
+                            <td><input type="text" class="num-input u-row-4 u-col-0" id="u-r4-c0" onchange="evalInput(this); calcUlaz()"></td>
+                            <td><input type="text" class="num-input u-row-4 u-col-1" onchange="evalInput(this); calcUlaz()"></td>
+                            <td><input type="text" class="num-input u-row-4 u-col-2" onchange="evalInput(this); calcUlaz()"></td>
+                            <td><input type="text" class="num-input u-row-4 u-col-3" onchange="evalInput(this); calcUlaz()"></td>
+                            <td class="col-1a"></td>
+                            <td class="bold text-right" id="u-row-sum-4"></td>
+                        </tr>
+                        <tr class="bold">
+                            <td class="text-left">УКУПНО na улазу</td>
+                            <td class="text-right" id="u-col-sum-0"></td>
+                            <td class="text-right" id="u-col-sum-1"></td>
+                            <td class="text-right" id="u-col-sum-2"></td>
+                            <td class="text-right" id="u-col-sum-3"></td>
+                            <td class="col-1a text-right"></td>
+                            <td class="text-right" id="u-total-all"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- 2. IZLAZ TABELA -->
+                <table id="tabela-izlaz" style="width: 19cm; margin-bottom: 0.5cm; margin-left: auto; margin-right: auto;">
+                    <thead>
+                        <tr class="bold">
+                            <td style="width: 25%;">излаз</td>
+                            <td>I</td>
+                            <td>II</td>
+                            <td>III</td>
+                            <td>IV</td>
+                            <td class="col-1a" style="width: 10%;">1a</td>
+                            <td style="width: 15%;">Укупно</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-left">НАПЛАЋЕНО у ауто р.р.</td>
+                            <td><input type="text" class="num-input i-row-0 i-col-0" id="i-r0-c0" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-0 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-0 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-0 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td class="col-1a"><input type="text" class="num-input i-row-0 i-col-1a" onchange="evalInput(this); handle1a('i', 0)"></td>
+                            <td class="bold text-right" id="i-row-sum-0"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">БЕСПЛАТНЕ</td>
+                            <td><input type="text" class="num-input i-row-1 i-col-0" id="i-r1-c0" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-1 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-1 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-1 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td class="col-1a"><input type="text" class="num-input i-row-1 i-col-1a" onchange="evalInput(this); handle1a('i', 1)"></td>
+                            <td class="bold text-right" id="i-row-sum-1"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">ОДБЕГ na наплати</td>
+                            <td><input type="text" class="num-input i-row-2 i-col-0" id="i-r2-c0" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-2 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-2 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-2 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td class="col-1a"><input type="text" class="num-input i-row-2 i-col-1a" onchange="evalInput(this); handle1a('i', 2)"></td>
+                            <td class="bold text-right" id="i-row-sum-2"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">ТАГ НАПЛАТА</td>
+                            <td><input type="text" class="num-input i-row-3 i-col-0" id="i-r3-c0" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-3 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-3 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-3 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td class="col-1a"><input type="text" class="num-input i-row-3 i-col-1a" onchange="evalInput(this); handle1a('i', 3)"></td>
+                            <td class="bold text-right" id="i-row-sum-3"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">Ручна наплата ТАГ</td>
+                            <td><input type="text" class="num-input i-row-4 i-col-0" id="i-r4-c0" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-4 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-4 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-4 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td class="col-1a"><input type="text" class="num-input i-row-4 i-col-1a" onchange="evalInput(this); handle1a('i', 4)"></td>
+                            <td class="bold text-right" id="i-row-sum-4"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">НАПЛАЋЕНО у РЕЗ. р.р.</td>
+                            <td><input type="text" class="num-input i-row-5 i-col-0" id="i-r5-c0" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-5 i-col-1" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-5 i-col-2" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td><input type="text" class="num-input i-row-5 i-col-3" onchange="evalInput(this); calcIzlaz()"></td>
+                            <td class="col-1a"><input type="text" class="num-input i-row-5 i-col-1a" onchange="evalInput(this); handle1a('i', 5)"></td>
+                            <td class="bold text-right" id="i-row-sum-5"></td>
+                        </tr>
+                        <tr class="bold">
+                            <td class="text-left">УКУПНО na излазу</td>
+                            <td class="text-right" id="i-col-sum-0"></td>
+                            <td class="text-right" id="i-col-sum-1"></td>
+                            <td class="text-right" id="i-col-sum-2"></td>
+                            <td class="text-right" id="i-col-sum-3"></td>
+                            <td class="col-1a text-right"></td>
+                            <td class="text-right" id="i-total-all"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- 3. PREKATEGORIZACIJA -->
+                <table id="tabela-prekat" style="width: 19cm; margin-bottom: 0.5cm; margin-left: auto; margin-right: auto;">
+                    <thead>
+                        <tr class="bold">
+                            <td style="width: 25%;">прекатегоризација</td>
+                            <td>I</td>
+                            <td>II</td>
+                            <td>III</td>
+                            <td>IV</td>
+                            <td class="col-1a" style="width: 10%;">1a</td>
+                            <td style="width: 15%;">Укупно</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="bold">НА</td>
+                            <td><input type="text" class="num-input p-row-0 p-col-0" id="p-r0-c0" onchange="evalInput(this); calcPrekat()"></td>
+                            <td><input type="text" class="num-input p-row-0 p-col-1" onchange="evalInput(this); calcPrekat()"></td>
+                            <td><input type="text" class="num-input p-row-0 p-col-2" onchange="evalInput(this); calcPrekat()"></td>
+                            <td><input type="text" class="num-input p-row-0 p-col-3" onchange="evalInput(this); calcPrekat()"></td>
+                            <td class="col-1a"><input type="text" class="num-input p-row-0 p-col-1a" onchange="evalInput(this); handle1a('p', 0)"></td>
+                            <td class="bold text-right" id="p-row-sum-0"></td>
+                        </tr>
+                        <tr>
+                            <td class="bold">СА</td>
+                            <td><input type="text" class="num-input p-row-1 p-col-0" id="p-r1-c0" onchange="evalInput(this); calcPrekat()"></td>
+                            <td><input type="text" class="num-input p-row-1 p-col-1" onchange="evalInput(this); calcPrekat()"></td>
+                            <td><input type="text" class="num-input p-row-1 p-col-2" onchange="evalInput(this); calcPrekat()"></td>
+                            <td><input type="text" class="num-input p-row-1 p-col-3" onchange="evalInput(this); calcPrekat()"></td>
+                            <td class="col-1a"><input type="text" class="num-input p-row-1 p-col-1a" onchange="evalInput(this); handle1a('p', 1)"></td>
+                            <td class="bold text-right" id="p-row-sum-1"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- 4. PLATNE I PRETPOLATNE KARTE -->
+                <table style="width: 19cm; margin-bottom: 0.5cm; margin-left: auto; margin-right: auto;">
+                    <tbody>
+                        <tr>
+                            <td class="text-left" style="width: 25%;">ПЛАТНЕ ПОС-КАРТЕ</td>
+                            <td><input type="text" class="num-input pos-col" id="pos-col-main" onchange="evalInput(this); calcPosCards()"></td>
+                            <td><input type="text" class="num-input pos-col" onchange="evalInput(this); calcPosCards()"></td>
+                            <td><input type="text" class="num-input pos-col" onchange="evalInput(this); calcPosCards()"></td>
+                            <td><input type="text" class="num-input pos-col" onchange="evalInput(this); calcPosCards()"></td>
+                            <td class="col-1a" style="width: 10%;"><input type="text" class="num-input pos-col-1a" onchange="evalInput(this); handleCard1a('pos')"></td>
+                            <td class="bold text-right" style="width: 15%;" id="pos-cards-total"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="width: 25%;">ПРЕТПЛАТНЕ КАРТЕ</td>
+                            <td><input type="text" class="num-input pret-col" id="pret-col-main" onchange="evalInput(this); calcPretCards()"></td>
+                            <td><input type="text" class="num-input pret-col" onchange="evalInput(this); calcPretCards()"></td>
+                            <td><input type="text" class="num-input pret-col" onchange="evalInput(this); calcPretCards()"></td>
+                            <td><input type="text" class="num-input pret-col" onchange="evalInput(this); calcPretCards()"></td>
+                            <td class="col-1a" style="width: 10%;"><input type="text" class="num-input pret-col-1a" onchange="evalInput(this); handleCard1a('pret')"></td>
+                            <td class="bold text-right" style="width: 15%;" id="pret-cards-total"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- 5. VALUTE I DOPUNE (Visina redova tačno 0.5cm) -->
+                <table style="width: 19cm; margin-bottom: 0.5cm; margin-left: auto; margin-right: auto;">
+                    <colgroup>
+                        <col style="width: 18%;">
+                        <col style="width: 18%;">
+                        <col style="width: 18%;">
+                        <col style="width: 18%;">
+                        <col style="width: 18%;">
+                        <col style="width: 10%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th style="height: 0.5cm; font-size: 10px;">ДИН ( готовина )</th>
+                            <th style="height: 0.5cm; font-size: 10px;">ТАГ-ДИНАРИ</th>
+                            <th style="height: 0.5cm; font-size: 10px;">ДИН-претплатни</th>
+                            <th style="height: 0.5cm; font-size: 10px;">ДИН-платне</th>
+                            <th style="height: 0.5cm; font-size: 10px;">ДОПУНА-ТАГ</th>
+                            <th style="height: 0.5cm; font-size: 10px;">ЕУРИ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" id="din_gotovina" onchange="evalInput(this)"></td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" id="tag_dinari" onchange="evalInput(this)"></td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" id="din_pretplatni" onchange="evalInput(this)"></td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" id="din_платне" onchange="evalInput(this)"></td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" id="dopuna_tag" onchange="evalInput(this)"></td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- 6. GRADSKЕ KARTE, RRR DINOVI/EURI... -->
+                <table style="width: 19cm; margin-bottom: 0.5cm; margin-left: auto; margin-right: auto;">
+                    <colgroup>
+                        <col style="width: 25%;">
+                        <col style="width: 15%;">
+                        <col style="width: 15%;">
+                        <col style="width: 15%;">
+                        <col style="width: 30%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th style="height: 0.5cm;">Градске карте</th>
+                            <th style="height: 0.5cm;">РРР Дин</th>
+                            <th style="height: 0.5cm;">РРР Еури</th>
+                            <th class="bold" style="height: 0.5cm; font-size: 8px;">ДОПУНА ТАГА ПЛАТНОМ КАРТИЦОМ</th>
+                            <th class="bold" style="height: 0.5cm;">УКУПНО ДИН.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" id="gradske_karte" onchange="evalInput(this)"></td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" id="rrr_din" onchange="evalInput(this)"></td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" id="rrr_eur" onchange="evalInput(this)"></td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" id="dopuna_platnom" onchange="evalInput(this)"></td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input bold" id="ukupno_din_input" onchange="evalInput(this)"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- 7. OSTALE НА IZDAVANJU I MOTOCIKLI -->
+                <table style="width: 19cm; margin-bottom: 1cm; margin-left: auto; margin-right: auto;">
+                    <colgroup>
+                        <col style="width: 25%;">
+                        <col style="width: 15%;">
+                        <col style="width: 15%;">
+                        <col style="width: 15%;">
+                        <col style="width: 15%;">
+                        <col style="width: 15%;">
+                    </colgroup>
+                    <tbody>
+                        <tr>
+                            <td class="text-left" style="height: 0.5cm;">остале на издавању</td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="height: 0.5cm;">Мотоцикли</td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                            <td class="bold" style="height: 0.5cm;">0</td>
+                            <td class="bold" style="height: 0.5cm;">0</td>
+                            <td class="bold" style="height: 0.5cm;">0</td>
+                            <td style="height: 0.5cm;"><input type="text" class="num-input" onchange="evalInput(this)"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- DONJI DEO: POTPIS I OZNAKA OBRASCA -->
+            <div style="width: 100%; display: flex; flex-direction: column; gap: 8px;">
+                <!-- POTPIS SECTION -->
+                <table class="signature-table" style="width: 19cm; margin-left: auto; margin-right: auto;">
+                    <colgroup>
+                        <col style="width: 12%;">
+                        <col style="width: 18%;">
+                        <col style="width: 5%;">
+                        <col style="width: 35%;">
+                        <col style="width: 5%;">
+                        <col style="width: 25%;">
+                    </colgroup>
+                    <tbody>
+                        <tr>
+                            <td class="text-left bold">ПОПУНИО :</td>
+                            <td style="border: 1px solid #000;"><input type="text" id="id_kod"></td>
+                            <td colspan="4" style="border-bottom: 1px solid #000; height: 20px;">
+                                <table style="width: 100%; border: none; height: 100%;">
+                                    <tr>
+                                        <td style="border: none; width: 40%; text-align: left; padding-left: 10px;"><input type="text" id="ime_prezime" style="text-align: left;"></td>
+                                        <td style="border: none; width: 60%; text-align: right; padding-right: 10px;"><input type="text" id="potpis" style="text-align: right;"></td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td class="sub-header">ид-код</td>
+                            <td></td>
+                            <td class="sub-header" style="text-align: left; padding-left: 10px;">ИМЕ И ПРЕЗИМЕ</td>
+                            <td></td>
+                            <td class="sub-header" style="text-align: right; padding-right: 10px;">ПОТПИС</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- OZNAKA OBRASCA -->
+                <div style="width: 19cm; margin-left: auto; margin-right: auto;">
+                    <table style="width: 220px; border: 1px solid #000;">
+                        <tr>
+                            <td class="bold text-left" style="height: 18px; font-size: 10px;">ФМ. 850.51.025</td>
+                        </tr>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
